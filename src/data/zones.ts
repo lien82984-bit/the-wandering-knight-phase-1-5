@@ -1,0 +1,498 @@
+import type { PropDef, ZoneDef } from '../types';
+
+const torch = (x: number, y: number): PropDef => ({
+  kind: 'torch',
+  x,
+  y,
+  light: { color: 0xffb45c, radius: 150, alpha: 0.55, flicker: true },
+});
+
+const crystalProp = (x: number, y: number, solid = true): PropDef => ({
+  kind: 'crystal',
+  x,
+  y,
+  solid,
+  light: { color: 0x7fdcff, radius: 178, alpha: 0.52 },
+});
+
+const smallCrystal = (x: number, y: number): PropDef => ({
+  kind: 'crystal_small',
+  x,
+  y,
+  solid: false,
+  light: { color: 0x7fdcff, radius: 92, alpha: 0.32 },
+});
+
+/* ========================================================================== */
+/* GREENFIELD                                                                  */
+/* ========================================================================== */
+const greenfield: ZoneDef = {
+  id: 'greenfield',
+  name: 'Greenfield',
+  subtitle: 'Meadows of the Gilded Tankard',
+  environment: 'meadow',
+  width: 44,
+  height: 30,
+  seed: 1001,
+  mapX: 92,
+  mapY: 208,
+  mapW: 152,
+  mapH: 92,
+  spawn: { x: 21.0, y: 18.4 },
+  spawnByPortal: {
+    from_blackwood: { x: 38.4, y: 16.2 },
+  },
+  portals: [
+    {
+      id: 'east_gate',
+      to: 'blackwood',
+      toPortal: 'from_greenfield',
+      x: 41.4,
+      y: 16.0,
+      radius: 1.05,
+      label: 'Blackwood Forest',
+      propKind: 'sign_blackwood',
+    },
+  ],
+  buildings: [
+    { id: 'gilded_tankard', kind: 'inn', x: 12.5, y: 13.4 },
+    { id: 'bran_forge', kind: 'forge', x: 25.5, y: 12.6 },
+    { id: 'cottage_east', kind: 'house', x: 31.5, y: 12.0 },
+    { id: 'cottage_south', kind: 'house', x: 8.6, y: 21.6 },
+  ],
+  npcs: [
+    {
+      id: 'npc_mara',
+      name: 'Mara',
+      title: 'Keeper of the Gilded Tankard',
+      service: 'inn',
+      sprite: 'npc_innkeeper',
+      x: 12.5,
+      y: 14.9,
+      lines: [
+        'Welcome, wanderer. Rain or shine, the hearth is always warm.',
+        'A bed and a hot meal will set you right. Ten gold coins, and you will wake at dawn.',
+      ],
+    },
+    {
+      id: 'npc_bran',
+      name: 'Bran',
+      title: 'Master Blacksmith',
+      service: 'forge',
+      sprite: 'npc_blacksmith',
+      x: 25.5,
+      y: 14.3,
+      lines: [
+        'That shortsword has seen better days. Bring me iron ore and coin, and I will make it sing again.',
+        'Crystal shards from the Old Cavern temper the finest steel. Rare, but worth the risk.',
+      ],
+    },
+    {
+      id: 'npc_mira',
+      name: 'Mira',
+      title: 'Traveling Merchant',
+      service: 'shop',
+      sprite: 'npc_merchant',
+      x: 24.3,
+      y: 19.4,
+      lines: [
+        'Potions, tonics, and a fair price for whatever you pull out of the wilds.',
+        'Take a look. I buy monster parts and ore, too.',
+      ],
+    },
+    {
+      id: 'npc_rowan',
+      name: 'Elder Rowan',
+      title: 'Elder of Greenfield',
+      service: 'quests',
+      sprite: 'npc_elder',
+      x: 19.2,
+      y: 14.7,
+      lines: [
+        'The road is yours to choose, knight. Still, Greenfield has a few troubles that need a steady blade.',
+        'Slimes spoil the southern meadow, and the forest has grown bold. Will you help?',
+      ],
+    },
+    {
+      id: 'npc_pell',
+      name: 'Pell',
+      title: 'Herbalist & Trader',
+      service: 'talk',
+      sprite: 'npc_trader',
+      x: 30.5,
+      y: 19.2,
+      lines: [
+        'Mira handles the coin and the potions. I mostly handle the gossip.',
+        'They say a strange light glows in the old forest to the east, past the ruined shrine. A hidden glade, perhaps?',
+        'And the old tales speak of a cavern beyond Blackwood, full of crystal and bats. Mind your lantern.',
+      ],
+    },
+  ],
+  props: [
+    // village fixtures
+    { kind: 'well', x: 18.0, y: 13.6, solid: true },
+    { kind: 'stall', x: 23.4, y: 18.95, solid: true },
+    { kind: 'stall', x: 30.2, y: 18.85, solid: true, flip: true },
+    { kind: 'village_gate', x: 4.2, y: 17.0, solid: false },
+    { kind: 'sign_blackwood', x: 39.7, y: 15.2, solid: true },
+    { kind: 'sign_village', x: 5.6, y: 16.9, solid: false },
+    torch(17.2, 13.3),
+    torch(26.8, 13.3),
+    torch(17.2, 19.0),
+    torch(26.8, 19.0),
+    { kind: 'fence_h', x: 33.4, y: 13.8, solid: true },
+    { kind: 'fence_h', x: 34.4, y: 13.8, solid: true },
+    { kind: 'fence_h', x: 29.6, y: 13.8, solid: true },
+    { kind: 'fence_v', x: 29.2, y: 14.8, solid: true },
+    { kind: 'fence_v', x: 29.2, y: 15.8, solid: true },
+    { kind: 'bush', x: 16.4, y: 9.6, solid: true },
+    { kind: 'bush', x: 36.2, y: 14.2, solid: true },
+    { kind: 'bush', x: 10.0, y: 19.8, solid: true },
+    // pond side
+    { kind: 'rock', x: 30.8, y: 9.3, solid: true },
+    { kind: 'rock_2', x: 40.8, y: 9.0, solid: true },
+    { kind: 'bush', x: 30.4, y: 11.2, solid: true },
+    // flower shrubs near the inn
+    { kind: 'bush', x: 15.6, y: 14.9, solid: true },
+  ],
+  chests: [
+    {
+      id: 'gf_chest_pond',
+      x: 40.6,
+      y: 5.4,
+      gold: 40,
+      items: { potion_health: 1, iron_ore: 1 },
+      label: 'Pondside Cache',
+    },
+  ],
+  resources: [
+    { id: 'gf_herb_1', kind: 'herb', x: 29.5, y: 24.6, label: 'Forest Herb' },
+    { id: 'gf_herb_2', kind: 'herb', x: 34.4, y: 25.4, label: 'Forest Herb' },
+    { id: 'gf_herb_3', kind: 'herb', x: 7.2, y: 9.8, label: 'Forest Herb' },
+    { id: 'gf_herb_4', kind: 'herb', x: 24.6, y: 25.2, label: 'Forest Herb' },
+    { id: 'gf_herb_5', kind: 'herb', x: 39.2, y: 24.2, label: 'Forest Herb' },
+    { id: 'gf_iron_1', kind: 'iron_node', x: 40.0, y: 11.8, label: 'Iron Ore' },
+    { id: 'gf_iron_2', kind: 'iron_node', x: 29.6, y: 4.9, label: 'Iron Ore' },
+  ],
+  enemies: [
+    { id: 'gf_slime_1', kind: 'slime', x: 31.2, y: 22.6 },
+    { id: 'gf_slime_2', kind: 'slime', x: 34.8, y: 23.6 },
+    { id: 'gf_slime_3', kind: 'slime', x: 38.2, y: 21.8 },
+    { id: 'gf_slime_4', kind: 'slime', x: 29.4, y: 26.2 },
+    { id: 'gf_slime_5', kind: 'slime', x: 9.0, y: 25.2 },
+    { id: 'gf_slime_6', kind: 'slime', x: 15.6, y: 25.0 },
+    { id: 'gf_slime_7', kind: 'slime', x: 41.2, y: 26.2 },
+    { id: 'gf_slime_8', kind: 'slime', x: 5.8, y: 7.8 },
+    { id: 'gf_wolf_1', kind: 'wolf', x: 37.8, y: 4.2 },
+  ],
+  landmarks: [
+    { id: 'lm_gf_well', name: 'Greenfield Well', x: 18.0, y: 13.6, radius: 2.4 },
+    { id: 'lm_gf_pond', name: 'Crystal Pond', x: 35.4, y: 8.6, radius: 4.4 },
+    { id: 'lm_gf_inn', name: 'The Gilded Tankard', x: 12.5, y: 12.4, radius: 3.6 },
+    { id: 'lm_gf_market', name: 'Market Square', x: 24.5, y: 18.5, radius: 3.0 },
+  ],
+  ambient: { fogColor: 0x1c2e4a, fogAlpha: 0.06 },
+  weather: 'pollen',
+  treeCount: 34,
+  bushCount: 12,
+  rockCount: 7,
+};
+
+/* ========================================================================== */
+/* BLACKWOOD                                                                   */
+/* ========================================================================== */
+const blackwood: ZoneDef = {
+  id: 'blackwood',
+  name: 'Blackwood',
+  subtitle: 'The Old Forest',
+  environment: 'forest',
+  width: 46,
+  height: 32,
+  seed: 2002,
+  mapX: 262,
+  mapY: 150,
+  mapW: 150,
+  mapH: 100,
+  spawn: { x: 6.0, y: 16.2 },
+  spawnByPortal: {
+    from_greenfield: { x: 6.2, y: 16.2 },
+    from_cavern: { x: 39.2, y: 16.2 },
+  },
+  portals: [
+    {
+      id: 'west_road',
+      to: 'greenfield',
+      toPortal: 'from_blackwood',
+      x: 2.8,
+      y: 16.2,
+      radius: 1.05,
+      label: 'Greenfield',
+      propKind: 'sign_village',
+    },
+    {
+      id: 'cavern_mouth',
+      to: 'old_cavern',
+      toPortal: 'from_blackwood',
+      x: 42.6,
+      y: 16.5,
+      radius: 1.05,
+      label: 'Old Cavern',
+      propKind: 'cave_gate',
+    },
+  ],
+  buildings: [],
+  npcs: [],
+  props: [
+    { kind: 'tree_ancient', x: 14.5, y: 9.2, solid: true, sway: true },
+    { kind: 'tree_ancient', x: 28.6, y: 8.6, solid: true, sway: true },
+    { kind: 'tree_ancient', x: 8.6, y: 24.8, solid: true, sway: true },
+    { kind: 'tree_ancient', x: 39.2, y: 5.2, solid: true, sway: true },
+    // hunter camp
+    { kind: 'tent', x: 6.0, y: 22.2, solid: true },
+    { kind: 'campfire', x: 8.0, y: 22.6, solid: true, light: { color: 0xffa24a, radius: 190, alpha: 0.65, flicker: true } },
+    // ruined shrine
+    { kind: 'ruin_wall', x: 23.4, y: 22.0, solid: true },
+    { kind: 'pillar', x: 22.6, y: 25.6, solid: true },
+    { kind: 'pillar', x: 29.4, y: 25.6, solid: true },
+    { kind: 'pillar', x: 29.4, y: 21.8, solid: true },
+    { kind: 'ruin_wall', x: 28.2, y: 21.5, solid: true },
+    { kind: 'sign_cavern', x: 38.0, y: 15.2, solid: true },
+    { kind: 'sign_village', x: 5.0, y: 15.2, solid: true },
+    torch(43.8, 15.9),
+    torch(41.2, 15.9),
+    // glade sparkle
+    smallCrystal(42.6, 4.9),
+    smallCrystal(37.8, 6.8),
+    smallCrystal(14.2, 10.3),
+    // scattered set pieces
+    { kind: 'rock_2', x: 17.0, y: 13.8, solid: true },
+    { kind: 'bush', x: 15.8, y: 16.8, solid: true },
+    { kind: 'bush', x: 31.2, y: 15.2, solid: true },
+    { kind: 'bush', x: 21.6, y: 12.2, solid: true },
+    { kind: 'bush', x: 33.6, y: 13.4, solid: true },
+  ],
+  chests: [
+    {
+      id: 'bw_chest_shrine',
+      x: 26.2,
+      y: 24.4,
+      gold: 60,
+      items: { potion_stamina: 1, crystal_shard: 1, iron_ore: 1 },
+      label: 'Ruined Shrine Chest',
+    },
+    {
+      id: 'bw_chest_glade',
+      x: 42.0,
+      y: 6.8,
+      gold: 90,
+      items: { ancient_relic: 1, crystal_shard: 2 },
+      label: 'Whispering Glade Chest',
+    },
+    {
+      id: 'bw_chest_camp',
+      x: 11.2,
+      y: 28.0,
+      gold: 35,
+      items: { potion_health: 1, herb: 1 },
+      label: "Hunter's Cache",
+    },
+  ],
+  resources: [
+    { id: 'bw_herb_1', kind: 'herb', x: 9.2, y: 13.6, label: 'Forest Herb' },
+    { id: 'bw_herb_2', kind: 'herb', x: 18.4, y: 20.6, label: 'Forest Herb' },
+    { id: 'bw_herb_3', kind: 'herb', x: 33.2, y: 20.0, label: 'Forest Herb' },
+    { id: 'bw_herb_4', kind: 'herb', x: 41.6, y: 12.2, label: 'Forest Herb' },
+    { id: 'bw_herb_5', kind: 'herb', x: 12.2, y: 27.4, label: 'Forest Herb' },
+    { id: 'bw_iron_1', kind: 'iron_node', x: 30.6, y: 26.2, label: 'Iron Ore' },
+    { id: 'bw_iron_2', kind: 'iron_node', x: 16.0, y: 5.8, label: 'Iron Ore' },
+    { id: 'bw_crystal_1', kind: 'crystal', x: 42.6, y: 4.9, label: 'Crystal Shard' },
+  ],
+  enemies: [
+    { id: 'bw_wolf_1', kind: 'wolf', x: 10.6, y: 11.8 },
+    { id: 'bw_wolf_2', kind: 'wolf', x: 20.6, y: 9.0 },
+    { id: 'bw_wolf_3', kind: 'wolf', x: 34.0, y: 20.2 },
+    { id: 'bw_wolf_4', kind: 'wolf', x: 18.0, y: 25.2 },
+    { id: 'bw_wolf_5', kind: 'wolf', x: 40.0, y: 12.4 },
+    { id: 'bw_wolf_ruin', kind: 'wolf', x: 28.2, y: 23.4 },
+    { id: 'bw_slime_1', kind: 'slime', x: 8.4, y: 23.8 },
+    { id: 'bw_slime_2', kind: 'slime', x: 22.4, y: 17.8 },
+    { id: 'bw_slime_3', kind: 'slime', x: 31.6, y: 11.2 },
+    { id: 'bw_wolf_glade', kind: 'wolf', x: 39.6, y: 8.2 },
+  ],
+  landmarks: [
+    { id: 'lm_bw_camp', name: 'Hunter\'s Camp', x: 7.2, y: 22.2, radius: 3.0 },
+    { id: 'lm_bw_ruins', name: 'Ruined Shrine', x: 26.0, y: 23.6, radius: 4.2 },
+    { id: 'lm_bw_glade', name: 'Whispering Glade', x: 40.6, y: 6.4, radius: 3.2, hidden: true },
+    { id: 'lm_bw_cavern', name: 'Cavern Mouth', x: 41.6, y: 16.2, radius: 2.8 },
+    { id: 'lm_bw_oak', name: 'The Ancient Oak', x: 14.5, y: 9.6, radius: 2.8 },
+  ],
+  ambient: { fogColor: 0x14342f, fogAlpha: 0.12 },
+  weather: 'rain',
+  treeCount: 62,
+  bushCount: 24,
+  rockCount: 13,
+  ruins: [{ x: 22, y: 21, w: 9, h: 6 }],
+  secretGlade: { x: 37, y: 4, w: 7, h: 5 },
+};
+
+/* ========================================================================== */
+/* OLD CAVERN                                                                  */
+/* ========================================================================== */
+const oldCavern: ZoneDef = {
+  id: 'old_cavern',
+  name: 'Old Cavern',
+  subtitle: 'Where the Deep Crystals Glow',
+  environment: 'cavern',
+  width: 44,
+  height: 30,
+  seed: 3003,
+  mapX: 442,
+  mapY: 92,
+  mapW: 126,
+  mapH: 92,
+  spawn: { x: 6.6, y: 15.0 },
+  spawnByPortal: {
+    from_blackwood: { x: 6.6, y: 15.0 },
+  },
+  portals: [
+    {
+      id: 'cavern_exit',
+      to: 'blackwood',
+      toPortal: 'from_cavern',
+      x: 3.6,
+      y: 15.3,
+      radius: 1.05,
+      label: 'Blackwood Forest',
+      propKind: 'cave_gate',
+    },
+  ],
+  buildings: [],
+  npcs: [],
+  props: [
+    // crystal clusters (solid, light sources)
+    crystalProp(25.2, 8.8),
+    crystalProp(37.2, 9.0),
+    crystalProp(33.0, 20.8),
+    crystalProp(24.6, 20.4),
+    crystalProp(37.6, 17.4),
+    crystalProp(11.6, 10.6),
+    // small crystals and pebbles
+    smallCrystal(27.4, 14.6),
+    smallCrystal(35.0, 11.0),
+    smallCrystal(30.4, 8.8),
+    smallCrystal(13.2, 19.6),
+    smallCrystal(8.8, 21.6),
+    smallCrystal(34.4, 4.8),
+    smallCrystal(38.4, 25.2),
+    smallCrystal(20.6, 20.2),
+    { kind: 'rock', x: 12.2, y: 20.8, solid: true },
+    { kind: 'rock_2', x: 18.4, y: 10.8, solid: true },
+    { kind: 'rock', x: 23.2, y: 16.6, solid: true },
+    { kind: 'rock_2', x: 32.6, y: 10.4, solid: true },
+    { kind: 'rock', x: 39.0, y: 23.6, solid: true },
+    { kind: 'rock_2', x: 9.6, y: 24.8, solid: true },
+    { kind: 'rock', x: 36.0, y: 8.3, solid: true },
+    torch(11.6, 11.1),
+    torch(19.4, 15.2),
+    torch(23.6, 13.4),
+    torch(31.6, 21.6),
+    torch(33.4, 23.2),
+    torch(34.0, 9.0),
+    torch(8.4, 21.2),
+  ],
+  chests: [
+    {
+      id: 'oc_chest_vault',
+      x: 39.2,
+      y: 25.2,
+      gold: 140,
+      items: { potion_health: 2, crystal_shard: 3, iron_ore: 2 },
+      label: 'Treasure Vault',
+    },
+    {
+      id: 'oc_chest_grotto',
+      x: 39.2,
+      y: 5.2,
+      gold: 100,
+      items: { ancient_relic: 1, potion_stamina: 1 },
+      label: 'Grotto Hoard',
+    },
+    {
+      id: 'oc_chest_miner',
+      x: 9.0,
+      y: 23.8,
+      gold: 50,
+      items: { iron_ore: 3, herb: 1 },
+      label: "Lost Miner's Chest",
+    },
+  ],
+  resources: [
+    { id: 'oc_crystal_1', kind: 'crystal', x: 26.2, y: 18.2, label: 'Crystal Shard' },
+    { id: 'oc_crystal_2', kind: 'crystal', x: 35.0, y: 13.2, label: 'Crystal Shard' },
+    { id: 'oc_crystal_3', kind: 'crystal', x: 35.0, y: 7.0, label: 'Crystal Shard' },
+    { id: 'oc_crystal_4', kind: 'crystal', x: 28.4, y: 10.4, label: 'Crystal Shard' },
+    { id: 'oc_iron_1', kind: 'iron_node', x: 13.6, y: 18.6, label: 'Iron Ore' },
+    { id: 'oc_iron_2', kind: 'iron_node', x: 16.2, y: 11.8, label: 'Iron Ore' },
+    { id: 'oc_herb_1', kind: 'herb', x: 9.4, y: 23.0, label: 'Cave Moss Herb' },
+    { id: 'oc_herb_2', kind: 'herb', x: 31.2, y: 25.2, label: 'Cave Moss Herb' },
+  ],
+  enemies: [
+    { id: 'oc_bat_1', kind: 'bat', x: 15.0, y: 13.2 },
+    { id: 'oc_bat_2', kind: 'bat', x: 17.6, y: 17.8 },
+    { id: 'oc_bat_3', kind: 'bat', x: 22.0, y: 15.2 },
+    { id: 'oc_bat_4', kind: 'bat', x: 27.2, y: 11.4 },
+    { id: 'oc_bat_5', kind: 'bat', x: 31.0, y: 19.0 },
+    { id: 'oc_bat_6', kind: 'bat', x: 36.2, y: 14.8 },
+    { id: 'oc_bat_7', kind: 'bat', x: 36.6, y: 6.8 },
+    { id: 'oc_bat_8', kind: 'bat', x: 9.5, y: 22.0 },
+    { id: 'oc_bat_9', kind: 'bat', x: 30.0, y: 23.2 },
+    { id: 'oc_wolf_1', kind: 'wolf', x: 24.6, y: 17.8 },
+    { id: 'oc_wolf_2', kind: 'wolf', x: 36.4, y: 24.8 },
+  ],
+  landmarks: [
+    { id: 'lm_oc_mouth', name: 'Cavern Mouth', x: 5.8, y: 15.0, radius: 2.8 },
+    { id: 'lm_oc_grotto', name: 'Crystal Grotto', x: 30.6, y: 14.4, radius: 5.0 },
+    { id: 'lm_oc_vault', name: 'Treasure Vault', x: 36.4, y: 24.4, radius: 3.6 },
+    { id: 'lm_oc_alcove', name: 'Mossy Alcove', x: 9.6, y: 23.0, radius: 3.0 },
+    { id: 'lm_oc_moon', name: 'Moonlit Grotto', x: 37.0, y: 6.4, radius: 3.4 },
+  ],
+  ambient: { fogColor: 0x0d1326, fogAlpha: 0.24 },
+  weather: 'dungeon',
+  treeCount: 0,
+  bushCount: 0,
+  rockCount: 0,
+  caveRooms: [
+    { x0: 3, y0: 14, x1: 7, y1: 16 },
+    { x0: 7, y0: 14, x1: 11, y1: 16 },
+    { x0: 11, y0: 10, x1: 19, y1: 20 },
+    { x0: 19, y0: 14, x1: 24, y1: 16 },
+    { x0: 24, y0: 8, x1: 38, y1: 21 },
+    { x0: 29, y0: 21, x1: 31, y1: 25 },
+    { x0: 32, y0: 22, x1: 40, y1: 26 },
+    { x0: 34, y0: 4, x1: 40, y1: 8 },
+    { x0: 8, y0: 21, x1: 10, y1: 24 },
+    { x0: 9, y0: 20, x1: 12, y1: 22 },
+  ],
+  caveCorridors: [],
+};
+
+export const ZONES: Record<string, ZoneDef> = {
+  greenfield,
+  blackwood,
+  old_cavern: oldCavern,
+};
+
+export const ZONE_ORDER = ['greenfield', 'blackwood', 'old_cavern'];
+
+export interface WorldMapLink {
+  from: string;
+  to: string;
+}
+
+/** Add future zones by adding a ZoneDef in ZONES and links here. */
+export const WORLD_MAP_LINKS: WorldMapLink[] = [
+  { from: 'greenfield', to: 'blackwood' },
+  { from: 'blackwood', to: 'old_cavern' },
+];
+
+export const DEFAULT_ZONE = 'greenfield';

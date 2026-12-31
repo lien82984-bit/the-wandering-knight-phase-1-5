@@ -1,0 +1,25 @@
+{
+  "name": "the-wandering-knight",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Wandering Knight — an offline medieval fantasy top-down action RPG built with Phaser 3, TypeScript and Vite.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "typecheck": "tsc --noEmit",
+    "assets": "python3 tools/generate_assets.py"
+  },
+  "dependencies": {
+    "@fontsource/be-vietnam-pro": "^6.0.2",
+    "@fontsource/cinzel": "5.2.8",
+    "@fontsource/pixelify-sans": "5.2.7",
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.3",
+    "vite": "^7.1.0"
+  }
+}
