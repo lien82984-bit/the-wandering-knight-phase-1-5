@@ -53,7 +53,7 @@ async function start(): Promise<void> {
     roundPixels: true,
     antialias: false,
     scale: {
-      mode: Phaser.Scale.ENVELOP,
+      mode: Phaser.Scale.FIT,
       autoCenter: Phaser.Scale.CENTER_BOTH,
       width: VIEW_WIDTH,
       height: VIEW_HEIGHT,
